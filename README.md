@@ -12,3 +12,6 @@ gibt es nur verschlossen mit dem Passwort (`keys/private.enc.json`, PBKDF2-SHA-2
 - `tools/encrypt.mjs` – Daten mit dem öffentlichen Schlüssel verschlüsseln (braucht kein Passwort)
 
 **Nie ins Repo:** Klartext-Daten, Passwörter, ungeschützte private Schlüssel.
+
+Bei jeder Änderung an Skripten oder Styles die Versionsnummer `?v=…` in `index.html` erhöhen,
+damit Browser nicht alte Dateien aus dem Zwischenspeicher nehmen.
