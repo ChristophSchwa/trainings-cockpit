@@ -3,22 +3,29 @@
   const pages = [...document.querySelectorAll('[data-page]')];
   const tabs = [...document.querySelectorAll('[data-tab]')];
   const ids = pages.map((p) => p.id);
-  const show = (id, push) => {
-    if (!ids.includes(id)) id = 'ueberblick';
+  let last = null;
+  const show = (hash, push) => {
+    let [id, sub] = String(hash || '').split('/');
+    if (!ids.includes(id)) { id = 'ueberblick'; sub = null; }
+    window.AC.trainingId = id === 'trainings' && sub ? sub : null;
+    last = id + (sub ? '/' + sub : '');
+    document.querySelectorAll('[data-view]').forEach((v) => { v.hidden = (v.getAttribute('data-view') === 'detail') !== Boolean(window.AC.trainingId); });
     pages.forEach((p) => { p.hidden = p.id !== id; });
     tabs.forEach((t) => {
       const on = t.getAttribute('data-tab') === id;
       t.classList.toggle('is-active', on);
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
-    if (push) { try { history.pushState(null, '', '#' + id); } catch (e) {} }
+    if (push) { try { history.pushState(null, '', '#' + id + (sub ? '/' + sub : '')); } catch (e) {} }
     window.scrollTo({ top: 0 });
     requestAnimationFrame(() => dash.redraw());
   };
   tabs.forEach((t) => t.addEventListener('click', (ev) => { ev.preventDefault(); show(t.getAttribute('data-tab'), true); }));
   document.querySelectorAll('.ac-brand').forEach((b) => b.addEventListener('click', (ev) => { ev.preventDefault(); show('ueberblick', true); }));
-  window.addEventListener('popstate', () => show(location.hash.slice(1), false));
-  show(location.hash.slice(1), false);
+  const fromUrl = () => { const h = location.hash.slice(1); if (h === last) return; last = h; show(h, false); };
+  window.addEventListener('popstate', fromUrl);
+  window.addEventListener('hashchange', fromUrl);
+  fromUrl();
 
   // Monat im Kalender wechseln
   document.querySelectorAll('[data-cal]').forEach((b) => {

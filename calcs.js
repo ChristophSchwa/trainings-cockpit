@@ -21,13 +21,16 @@ dash.calc('einheiten', {
     for (const a of acts) {
       const category = a.group === 'Kraft' ? 'Kraft' : a.group === 'Klettern' ? 'Klettern' : a.type === 'Mobility' ? 'Mobility' : 'Ausdauer';
       const label = a.group === 'Kraft' ? (gym[a.name] || 'Kraft') : a.type;
-      rows.push({ date: a.date, label, category, durationMin: a.durationMin ?? null, source: 'Garmin' });
+      rows.push({ date: a.date, label, category, durationMin: a.durationMin ?? null, source: 'Garmin', note: a.group === 'Kraft' && a.name === 'Krafttraining' ? null : a.name });
     }
     for (const s of ski) {
-      rows.push({ date: s.date, label: 'Ski · ' + s.resort, category: 'Ski', durationMin: s.hoursOnMountain ? Math.round(s.hoursOnMountain * 60) : null, source: s.recorded ? 'Garmin' : 'Chat' });
+      rows.push({ date: s.date, label: 'Ski · ' + s.resort, category: 'Ski', durationMin: s.hoursOnMountain ? Math.round(s.hoursOnMountain * 60) : null, source: s.recorded ? 'Garmin' : 'Chat', note: s.note || null });
     }
-    for (const c of chat) rows.push({ date: c.date, label: c.label, category: c.category, durationMin: c.durationMin ?? null, source: 'Chat' });
-    return rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    for (const c of chat) rows.push({ date: c.date, label: c.label, category: c.category, durationMin: c.durationMin ?? null, source: 'Chat', note: c.note || null });
+    rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const n = {};
+    for (const r of rows) { n[r.date] = (n[r.date] || 0) + 1; r.id = r.date + '-' + n[r.date]; }
+    return rows;
   },
 });
 
@@ -210,5 +213,22 @@ dash.calc('naechstes', {
     const A = window.AC;
     return plan.filter((p) => p.day === next).sort((a, b) => a.order - b.order)
       .map((p) => ({ ...p, after: lastDay + ' am ' + A.dm(last.date) }));
+  },
+});
+
+// Liste aller Trainings mit Kennzahlen aus den Einzelsätzen (Krafttraining ab 3.11.)
+dash.calc('trainings', {
+  title: 'Alle Trainings',
+  description: 'Jede Einheit, neueste zuerst; bei Krafttrainings mit Übungen, Sätzen und Volumen aus den Einzelsätzen.',
+  inputs: ['einheiten', 'saetze'],
+  fn: (einheiten, saetze) => {
+    const byDate = new Map();
+    for (const s of saetze) { if (!byDate.has(s.date)) byDate.set(s.date, []); byDate.get(s.date).push(s); }
+    return [...einheiten].reverse().map((e) => {
+      const sets = e.category === 'Kraft' ? (byDate.get(e.date) || []) : [];
+      const work = sets.filter((s) => !s.warmup && s.reps >= 1);
+      return { ...e, exercises: new Set(sets.map((s) => s.exercise)).size, sets: work.length,
+        reps: work.reduce((a, s) => a + s.reps, 0), volumeKg: Math.round(work.reduce((a, s) => a + (s.kg > 0 ? s.kg * s.reps : 0), 0)) };
+    });
   },
 });

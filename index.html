@@ -35,6 +35,7 @@
       <a class="ac-brand" href="#ueberblick" aria-label="Trainings-Cockpit, Überblick"><img src="icon.svg" alt=""><span>Cockpit</span></a>
       <nav class="ac-tabs" aria-label="Seiten">
         <a class="ac-tab" href="#ueberblick" data-tab="ueberblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg><span>Überblick</span></a>
+        <a class="ac-tab" href="#trainings" data-tab="trainings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8z"/></svg><span>Trainings</span></a>
         <a class="ac-tab" href="#kraft" data-tab="kraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg><span>Kraft</span></a>
         <a class="ac-tab" href="#kalender" data-tab="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg><span>Kalender</span></a>
         <a class="ac-tab" href="#erholung" data-tab="erholung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Erholung</span></a>
@@ -100,6 +101,37 @@
     </article>
   </section>
 
+  </section>
+  <section class="ac-page" id="trainings" data-page="trainings" aria-label="Trainings" hidden>
+    <div data-view="list">
+      <header class="ac-pagehead">
+        <p class="ac-kicker">Trainings-Cockpit</p>
+        <h1 class="ac-ptitle">Trainings</h1>
+        <p class="ac-sub"><span data-draw="trCount">—</span> Einheiten seit September, davon <span data-draw="trKraft">—</span> Krafttrainings mit allen Sätzen. Tippe auf ein Training für die Details.</p>
+      </header>
+      <article class="ac-card" id="trainingsliste">
+        <div class="ac-trfilters" role="group" aria-label="Nach Sportart filtern">
+          <button type="button" class="ac-fbtn" data-trfilter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="ac-fbtn" data-trfilter="Kraft" aria-pressed="false">Kraft</button>
+          <button type="button" class="ac-fbtn" data-trfilter="Ballsport" aria-pressed="false">Volleyball</button>
+          <button type="button" class="ac-fbtn" data-trfilter="Ski" aria-pressed="false">Ski/Board</button>
+          <button type="button" class="ac-fbtn" data-trfilter="Ausdauer" aria-pressed="false">Ausdauer</button>
+          <button type="button" class="ac-fbtn" data-trfilter="Klettern" aria-pressed="false">Klettern</button>
+        </div>
+        <div class="ac-trlist dash-skeleton" data-draw="trainingsListe"></div>
+      </article>
+    </div>
+    <div data-view="detail" hidden>
+      <div class="ac-detailbar">
+        <a class="ac-backbtn ac-glass" href="#trainings"><span aria-hidden="true">‹</span> Alle Trainings</a>
+        <div class="ac-navbtns">
+          <button type="button" class="ac-iconbtn" data-trstep="1" aria-label="Älteres Training">‹</button>
+          <button type="button" class="ac-iconbtn" data-trstep="-1" aria-label="Neueres Training">›</button>
+        </div>
+      </div>
+      <article class="ac-card ac-trhead" data-draw="trainingKopf"></article>
+      <div class="ac-exgrid" data-draw="trainingDetail"></div>
+    </div>
   </section>
   <section class="ac-page" id="kraft" data-page="kraft" aria-label="Kraft" hidden>
     <header class="ac-pagehead">
@@ -241,6 +273,7 @@
 <script src="calcs.js"></script>
 <script src="draw.js"></script>
 <script src="draw2.js"></script>
+<script src="draw3.js"></script>
 <script src="nav.js"></script>
 <script src="unlock.js"></script>
 </body>

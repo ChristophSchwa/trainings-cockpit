@@ -192,7 +192,8 @@ dash.draw('kalender', (el) => {
     if (s.slice(0, 7) === mo) {
       const n = document.createElement('span'); n.className = 'num'; n.textContent = +s.slice(8, 10); c.appendChild(n);
       for (const e of by.get(s) || []) {
-        const ch = document.createElement('span'); ch.className = 'chip'; ch.style.background = A.col[e.category];
+        const ch = document.createElement('a'); ch.className = 'chip'; ch.style.background = A.col[e.category];
+        if (e.id) ch.href = '#trainings/' + e.id;
         ch.textContent = e.category === 'Ski' ? e.label.replace('Ski · ', '') : e.label;
         ch.setAttribute('data-source', 'einheiten'); ch.setAttribute('data-field', 'label');
         c.appendChild(ch);
