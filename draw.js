@@ -4,7 +4,7 @@
   A.f0 = de.format(',.0f');
   A.f1 = de.format(',.1f');
   A.fn = (v) => (v == null ? '—' : Number.isInteger(v) ? A.f0(v) : A.f1(v));
-  A.eur = (v) => de.format(',.2f')(v) + ' €';
+  A.eur = (v) => de.format(',.2f')(v) + '\u00a0€';
   A.col = { Kraft: '#6cb8ff', Ausdauer: '#6fe3c4', Ballsport: '#ffd166', Ski: '#c4a8ff', Klettern: '#ff9f6e', Mobility: '#9fb2d8' };
   A.catName = { Kraft: 'Kraft', Ausdauer: 'Ausdauer', Ballsport: 'Volleyball', Ski: 'Ski/Board', Klettern: 'Klettern', Mobility: 'Mobility' };
   A.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <div class="ac-lock" id="lock" hidden>
@@ -27,17 +28,30 @@
   </form>
 </div>
 <div id="dash-root">
-
-<div class="ac" id="top">
-  <div class="ac-bg" aria-hidden="true"></div>
-
-  <header class="ac-hero" id="ueberblick" data-read lang="de">
-    <p class="ac-kicker">Trainings-Cockpit · Daten bis <span data-draw="stand" data-source="einheiten" data-field="date">—</span></p>
-    <h1 class="ac-title">
+<div class="ac">
+  <div class="ac-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+  <header class="ac-top">
+    <div class="ac-topbar ac-glass">
+      <a class="ac-brand" href="#ueberblick" aria-label="Trainings-Cockpit, Überblick"><img src="icon.svg" alt=""><span>Cockpit</span></a>
+      <nav class="ac-tabs" aria-label="Seiten">
+        <a class="ac-tab" href="#ueberblick" data-tab="ueberblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg><span>Überblick</span></a>
+        <a class="ac-tab" href="#kraft" data-tab="kraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg><span>Kraft</span></a>
+        <a class="ac-tab" href="#kalender" data-tab="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg><span>Kalender</span></a>
+        <a class="ac-tab" href="#erholung" data-tab="erholung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Erholung</span></a>
+        <a class="ac-tab" href="#ski" data-tab="ski"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zm0 5l-3.8 7h7.6z"/></svg><span>Ski</span></a>
+      </nav>
+      <button type="button" class="ac-lockbtn" data-lock aria-label="Sperren" title="Sperren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></button>
+    </div>
+  </header>
+  <main class="ac-main">
+  <section class="ac-page" id="ueberblick" data-page="ueberblick" aria-label="Überblick" hidden>
+    <header class="ac-hero" data-read lang="de">
+      <p class="ac-kicker">Trainings-Cockpit · Daten bis <span data-draw="stand" data-source="einheiten" data-field="date">—</span></p>
+      <h1 class="ac-title">
       <span data-draw="topLine">—</span>
       <span class="ac-title-accent"><span data-draw="topSets" data-source="muskeltop" data-field="sets" data-row="0">—</span> harte Sätze für <span data-draw="topMuscle" data-source="muskeltop" data-field="muscle" data-row="0">—</span> in 28 Tagen.</span>
     </h1>
-    <p class="ac-sub">
+      <p class="ac-sub">
       <span data-draw="subWeek" data-source="woche" data-field="total" data-row="0">—</span> Einheiten in der <span data-draw="subWeekLabel" data-source="woche" data-field="label" data-row="0">—</span>
       <span class="ac-dot">/</span>
       <span data-draw="subStronger" data-source="kraft" data-field="stronger" data-row="0">—</span> von <span data-draw="subTotal" data-source="kraft" data-field="total" data-row="0">—</span> Übungen stärker
@@ -86,8 +100,13 @@
     </article>
   </section>
 
-  <section class="ac-section" id="kraft">
-    <h2 class="ac-h">Kraft</h2>
+  </section>
+  <section class="ac-page" id="kraft" data-page="kraft" aria-label="Kraft" hidden>
+    <header class="ac-pagehead">
+      <p class="ac-kicker">Trainings-Cockpit</p>
+      <h1 class="ac-ptitle">Kraft</h1>
+      <p class="ac-sub"><span data-draw="subStronger" data-source="kraft" data-field="stronger" data-row="0">—</span> von <span data-draw="subTotal" data-source="kraft" data-field="total" data-row="0">—</span> Übungen haben ein höheres geschätztes Maximum als in ihrer ersten Einheit.</p>
+    </header>
     <div class="ac-grid ac-two">
       <article class="ac-card" id="muskelkarte" data-embeddable>
         <div class="ac-card-head"><h2>Muskelkarte</h2><span class="ac-pill">harte Sätze, 28 Tage</span></div>
@@ -120,10 +139,13 @@
         </div>
       </article>
     </div>
-  </section>
-
-  <section class="ac-section" id="kalender">
-    <h2 class="ac-h">Kalender &amp; Plan</h2>
+    </section>
+  <section class="ac-page" id="kalender" data-page="kalender" aria-label="Kalender" hidden>
+    <header class="ac-pagehead">
+      <p class="ac-kicker">Trainings-Cockpit</p>
+      <h1 class="ac-ptitle">Kalender &amp; Plan</h1>
+      <p class="ac-sub">Jede Einheit an ihrem Tag, und was als Nächstes dran ist.</p>
+    </header>
     <div class="ac-grid ac-two">
       <article class="ac-card ac-wide" id="monat" data-embeddable>
         <div class="ac-card-head">
@@ -146,11 +168,13 @@
         <p class="ac-note">8–12 Wdh., letzter Satz bis Versagen. Mehr als 12 → nächste Stufe, unter 8 → eine Stufe runter.</p>
       </article>
     </div>
-  </section>
-
-  <section class="ac-section" id="erholung">
-    <h2 class="ac-h">Erholung</h2>
-    <p class="ac-lead">Die Uhr ist seit Anfang Dezember in Reparatur. Die letzte HRV-Messung ist vom <span data-draw="recHrvDate" data-source="erholung" data-field="hrvDate" data-row="0">—</span>, Ruhepuls und Schlaf sind bis <span data-draw="recSleepDate" data-source="erholung" data-field="sleepDate" data-row="0">—</span> erfasst.</p>
+    </section>
+  <section class="ac-page" id="erholung" data-page="erholung" aria-label="Erholung" hidden>
+    <header class="ac-pagehead">
+      <p class="ac-kicker">Trainings-Cockpit</p>
+      <h1 class="ac-ptitle">Erholung</h1>
+    <p class="ac-sub">Die Uhr ist seit Anfang Dezember in Reparatur. Die letzte HRV-Messung ist vom <span data-draw="recHrvDate" data-source="erholung" data-field="hrvDate" data-row="0">—</span>, Ruhepuls und Schlaf sind bis <span data-draw="recSleepDate" data-source="erholung" data-field="sleepDate" data-row="0">—</span> erfasst.</p>
+    </header>
     <div class="ac-grid ac-three">
       <article class="ac-card ac-kpi" id="kpi-hrv">
         <div class="ac-card-head"><h2>HRV</h2><span class="ac-pill">7-Tage-Schnitt</span></div>
@@ -183,10 +207,13 @@
       <div class="ac-card-head"><h2>Schlaf pro Nacht</h2><span class="ac-pill">Farbe = Schlafscore</span></div>
       <div class="ac-chart ac-h200 dash-skeleton" data-draw="schlafChart" data-source="sleep"></div>
     </article>
-  </section>
-
-  <section class="ac-section" id="ski">
-    <h2 class="ac-h">Ski &amp; Board</h2>
+    </section>
+  <section class="ac-page" id="ski" data-page="ski" aria-label="Ski" hidden>
+    <header class="ac-pagehead">
+      <p class="ac-kicker">Trainings-Cockpit</p>
+      <h1 class="ac-ptitle">Ski &amp; Board</h1>
+      <p class="ac-sub"><span data-draw="kpiSaved" data-source="skisumme" data-field="saved" data-row="0">—</span> von 890 € der SuperSkiCard sind über Tageskarten wieder drin.</p>
+    </header>
     <div class="ac-grid ac-two">
       <article class="ac-card" id="skikarte" data-embeddable>
         <div class="ac-card-head"><h2>SuperSkiCard 2026/27</h2><span class="ac-pill">890 €</span></div>
@@ -204,20 +231,9 @@
         </div>
       </article>
     </div>
-  </section>
-
-  <footer class="ac-foot">
-    <span>Verschlüsselt · nur mit deinem Passwort lesbar</span>
-    <button type="button" data-lock>Sperren</button>
-  </footer>
-
-  <nav class="ac-dock" aria-label="Bereiche">
-    <a href="#ueberblick" class="ac-dock-btn" aria-label="Überblick"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg></a>
-    <a href="#kraft" class="ac-dock-btn" aria-label="Kraft"><svg viewBox="0 0 24 24"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg></a>
-    <a href="#kalender" class="ac-dock-btn" aria-label="Kalender und Plan"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></a>
-    <a href="#erholung" class="ac-dock-btn" aria-label="Erholung"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg></a>
-    <a href="#ski" class="ac-dock-btn" aria-label="Ski und Board"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3zm0 5l-3.8 7h7.6z"/></svg></a>
-  </nav>
+    </section>
+  </main>
+  <footer class="ac-foot"><span>Verschlüsselt · nur mit deinem Passwort lesbar</span></footer>
 </div>
 </div>
 <script src="vendor/d3.min.js"></script>

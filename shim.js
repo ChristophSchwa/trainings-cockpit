@@ -18,7 +18,10 @@ window.dash = (() => {
   const run = (name) => {
     const fn = draws.get(name);
     if (!fn) return;
-    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error('Zeichnung', name, e); } });
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      if (!el.getClientRects().length) return; // unsichtbare Seite: beim Anzeigen zeichnen
+      try { fn(el); } catch (e) { console.error('Zeichnung', name, e); }
+    });
   };
   const runAll = () => draws.forEach((_, n) => run(n));
   let t = null, lastW = window.innerWidth;
@@ -36,5 +39,6 @@ window.dash = (() => {
     colors: ['#6cb8ff', '#6fe3c4', '#ffd166', '#c4a8ff', '#ff9f6e', '#9fb2d8'],
     load: (obj) => { Object.keys(cache).forEach((k) => delete cache[k]); Object.assign(raw, obj); ready = true; failed = false; runAll(); },
     fail: () => { failed = true; runAll(); },
+    redraw: () => runAll(),
   };
 })();
