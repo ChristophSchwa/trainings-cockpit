@@ -24,7 +24,7 @@ dash.calc('einheiten', {
       rows.push({ date: a.date, label, category, durationMin: a.durationMin ?? null, source: 'Garmin', note: a.group === 'Kraft' && a.name === 'Krafttraining' ? null : a.name });
     }
     for (const s of ski) {
-      rows.push({ date: s.date, label: 'Ski · ' + s.resort, category: 'Ski', durationMin: s.hoursOnMountain ? Math.round(s.hoursOnMountain * 60) : null, source: s.recorded ? 'Garmin' : 'Chat', note: s.note || null });
+      rows.push({ date: s.date, label: 'Ski · ' + s.resort, category: 'Ski', durationMin: s.hoursOnMountain ? Math.round(s.hoursOnMountain * 60) : null, source: s.recorded ? 'Garmin' : 'Chat', note: s.recorded ? 'aufgezeichnet' + (s.runs != null ? ', ' + s.runs + ' Abfahrten' : '') : 'nicht aufgezeichnet' });
     }
     for (const c of chat) rows.push({ date: c.date, label: c.label, category: c.category, durationMin: c.durationMin ?? null, source: 'Chat', note: c.note || null });
     rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));

@@ -61,13 +61,23 @@
     const stat = (v, l) => { const s = el('div', 'ac-trstat'); s.append(el('b', null, v), el('small', null, l)); stats.appendChild(s); };
     if (t.sets) { stat(String(t.exercises), 'Übungen'); stat(String(t.sets), 'Arbeitssätze'); stat(A.f0(t.reps), 'Wiederholungen'); stat(A.f0(t.volumeKg) + '\u00a0kg', 'Volumen'); }
     if (t.durationMin != null) stat(dur(t.durationMin), 'Dauer');
+    let sk = null;
     if (t.category === 'Ski') {
-      const sk = (dash.data('ski').data || []).find((s) => s.date === t.date);
-      if (sk) stat(A.eur(sk.ticketEur), 'Tageskarte');
+      sk = (dash.data('ski').data || []).find((s) => s.date === t.date);
+      if (sk) {
+        if (sk.runs != null) stat(String(sk.runs), 'Abfahrten');
+        if (sk.descentM != null) stat(A.f0(sk.descentM) + '\u00a0m', 'Höhenmeter bergab');
+        if (sk.slopeKm != null) stat(A.f1(sk.slopeKm) + '\u00a0km', 'auf der Piste');
+        else if (sk.distanceKm != null) stat(A.f1(sk.distanceKm) + '\u00a0km', 'Strecke');
+        if (sk.maxKmh != null) stat(A.f1(sk.maxKmh) + '\u00a0km/h', 'Höchsttempo');
+        if (sk.avgHr != null) stat(sk.avgHr + ' / ' + sk.maxHr, 'Puls Ø / max');
+        if (sk.load != null) stat(String(sk.load), 'Trainingsbelastung');
+        stat(A.eur(sk.ticketEur), 'Tageskarte');
+      }
     }
     const parts = [head];
     if (stats.children.length) parts.push(stats);
-    const notes = [t.note, t.source === 'Chat' ? 'aus dem Chat' : 'aus Garmin'].filter(Boolean).join(' · ');
+    const notes = [sk ? sk.note : t.note, sk && sk.priceNote ? 'Karte: ' + sk.priceNote : null, t.source === 'Chat' ? 'aus dem Chat' : 'aufgezeichnet mit Garmin'].filter(Boolean).join(' · ');
     parts.push(el('p', 'ac-meta', notes));
     box.replaceChildren(...parts);
   });
