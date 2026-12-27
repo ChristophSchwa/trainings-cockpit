@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trainings-Cockpit · Schlüssel einrichten</title>
+<link rel="stylesheet" href="extra.css">
+<style>
+  .ac-lock { position: static; min-height: 100vh; }
+  .ac-lock-card { width: min(460px, 100%); }
+  .ac-lock-card input[type=password] { margin-bottom: 10px; }
+  textarea { width: 100%; box-sizing: border-box; height: 150px; margin-top: 12px; font: 11px/1.4 ui-monospace, Menlo, monospace; color: #cfe0ff;
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 10px; }
+  .ok { color: #9ff0c1 !important; }
+  ol { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: rgba(220,230,255,0.75); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="ac-lock">
+  <form class="ac-lock-card" id="f" autocomplete="on">
+    <h1>Schlüssel einrichten</h1>
+    <p>Das passiert nur einmal, und nur hier in deinem Browser. Dein Passwort verlässt dieses Gerät nicht.</p>
+    <ol>
+      <li>Wähle ein langes Passwort (mindestens 12 Zeichen) und speichere es im Passwortmanager. Vergessen lässt es sich nicht wiederherstellen.</li>
+      <li>Tippe auf „Schlüssel erzeugen“.</li>
+      <li>Kopiere den Text und schick ihn Claude im Chat. Er enthält dein Passwort nicht, nur den damit verschlossenen Schlüssel.</li>
+    </ol>
+    <input type="text" name="username" value="trainings-cockpit" autocomplete="username" hidden>
+    <input type="password" id="pw1" autocomplete="new-password" placeholder="Neues Passwort" aria-label="Neues Passwort" minlength="12" required>
+    <input type="password" id="pw2" autocomplete="new-password" placeholder="Passwort wiederholen" aria-label="Passwort wiederholen" minlength="12" required>
+    <button class="ac-lock-btn" id="go" type="submit">Schlüssel erzeugen</button>
+    <div class="ac-lock-msg" id="msg" role="status"></div>
+    <div id="out" hidden>
+      <textarea id="txt" readonly aria-label="Schlüssel zum Kopieren"></textarea>
+      <button class="ac-lock-btn" id="copy" type="button" style="margin-top:10px">Text kopieren</button>
+    </div>
+  </form>
+</div>
+<script src="setup.js"></script>
+</body>
+</html>

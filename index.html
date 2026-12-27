@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cockpit">
+<title>Trainings-Cockpit</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div class="ac-lock" id="lock" hidden>
+  <form class="ac-lock-card" id="lock-form" autocomplete="on">
+    <h1>Trainings-Cockpit</h1>
+    <p>Die Daten sind verschlüsselt. Gib dein Passwort ein, um sie auf diesem Gerät zu öffnen.</p>
+    <input type="text" name="username" value="trainings-cockpit" autocomplete="username" hidden>
+    <input type="password" id="lock-pw" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort" required>
+    <label class="ac-lock-row"><input type="checkbox" id="lock-remember" checked> Auf diesem Gerät entsperrt lassen</label>
+    <button class="ac-lock-btn" id="lock-btn" type="submit">Entsperren</button>
+    <div class="ac-lock-msg" id="lock-msg" role="status"></div>
+  </form>
+</div>
+<div id="dash-root">
+
+<div class="ac" id="top">
+  <div class="ac-bg" aria-hidden="true"></div>
+
+  <header class="ac-hero" id="ueberblick" data-read lang="de">
+    <p class="ac-kicker">Trainings-Cockpit · Daten bis <span data-draw="stand" data-source="einheiten" data-field="date">—</span></p>
+    <h1 class="ac-title">
+      <span data-draw="topLine">—</span>
+      <span class="ac-title-accent"><span data-draw="topSets" data-source="muskeltop" data-field="sets" data-row="0">—</span> harte Sätze für <span data-draw="topMuscle" data-source="muskeltop" data-field="muscle" data-row="0">—</span> in 28 Tagen.</span>
+    </h1>
+    <p class="ac-sub">
+      <span data-draw="subWeek" data-source="woche" data-field="total" data-row="0">—</span> Einheiten in der <span data-draw="subWeekLabel" data-source="woche" data-field="label" data-row="0">—</span>
+      <span class="ac-dot">/</span>
+      <span data-draw="subStronger" data-source="kraft" data-field="stronger" data-row="0">—</span> von <span data-draw="subTotal" data-source="kraft" data-field="total" data-row="0">—</span> Übungen stärker
+      <span class="ac-dot">/</span>
+      SuperSkiCard zu <span data-draw="subSki" data-source="skisumme" data-field="pct" data-row="0">—</span> % drin
+    </p>
+  </header>
+
+  <section class="ac-grid ac-kpis" aria-label="Kennzahlen">
+    <article class="ac-card ac-kpi" id="kpi-woche" data-embeddable>
+      <div class="ac-card-head"><h2>Letzte Woche</h2><span class="ac-pill" data-draw="kpiWeekLabel" data-source="woche" data-field="label" data-row="0">—</span></div>
+      <div class="ac-big"><span data-draw="kpiWeek" data-source="woche" data-field="total" data-row="0">—</span><small>Einheiten</small></div>
+      <p class="ac-meta">davon <b data-draw="kpiKraft" data-source="woche" data-field="kraft" data-row="0">—</b> Kraft · <span data-draw="kpiDiff" data-source="woche" data-field="diff" data-row="0">—</span> zur Vorwoche</p>
+    </article>
+    <article class="ac-card ac-kpi" id="kpi-kraft" data-embeddable>
+      <div class="ac-card-head"><h2>Stärker seit Start</h2><span class="ac-pill">seit 3.11.</span></div>
+      <div class="ac-big"><span data-draw="kpiStronger" data-source="kraft" data-field="stronger" data-row="0">—</span><small>von <span data-draw="kpiTotal" data-source="kraft" data-field="total" data-row="0">—</span> Übungen</small></div>
+      <p class="ac-meta">im Schnitt <b data-draw="kpiAvg" data-source="kraft" data-field="avgChange" data-row="0">—</b> gegenüber der ersten Einheit</p>
+    </article>
+    <article class="ac-card ac-kpi" id="kpi-saetze" data-embeddable>
+      <div class="ac-card-head"><h2>Harte Sätze</h2><span class="ac-pill">28 Tage</span></div>
+      <div class="ac-big"><span data-draw="kpiSets" data-source="muskeltop" data-field="total" data-row="0">—</span><small>Arbeitssätze</small></div>
+      <p class="ac-meta"><span data-draw="kpiRange" data-source="muskeltop" data-field="range" data-row="0">—</span>, ohne Aufwärm- und Sprungsätze</p>
+    </article>
+    <article class="ac-card ac-kpi" id="kpi-ski" data-embeddable>
+      <div class="ac-card-head"><h2>SuperSkiCard</h2><span class="ac-pill" data-draw="kpiSkiDays" data-source="skisumme" data-field="days" data-row="0">—</span></div>
+      <div class="ac-ringrow">
+        <div class="ac-ring" data-draw="skiRing" data-source="skisumme" data-field="pct" data-row="0"></div>
+        <p class="ac-meta"><b data-draw="kpiSaved" data-source="skisumme" data-field="saved" data-row="0">—</b> von 890 € über Tageskarten wieder drin, noch <span data-draw="kpiLeft" data-source="skisumme" data-field="left" data-row="0">—</span></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="ac-grid ac-two">
+    <article class="ac-card ac-wide" id="wochen" data-embeddable>
+      <div class="ac-card-head"><h2>Trainings pro Woche</h2><span class="ac-pill">seit September</span></div>
+      <ul class="ac-legend" aria-label="Legende">
+        <li><i class="c-kraft"></i>Kraft</li><li><i class="c-ausdauer"></i>Ausdauer</li><li><i class="c-ball"></i>Volleyball</li><li><i class="c-ski"></i>Ski/Board</li><li><i class="c-klettern"></i>Klettern</li><li><i class="c-mobility"></i>Mobility</li>
+      </ul>
+      <div class="ac-chart ac-h220 dash-skeleton" data-draw="wochenChart" data-source="wochen"></div>
+      <p class="ac-note">Bis 25.11. aus Garmin, danach aus dem Chat (Uhr in Reparatur).</p>
+    </article>
+    <article class="ac-card" id="sportarten" data-embeddable>
+      <div class="ac-card-head"><h2>Sportarten</h2><span class="ac-pill">90 Tage</span></div>
+      <div class="ac-chart ac-h220 dash-skeleton" data-draw="splitChart" data-source="split"></div>
+    </article>
+  </section>
+
+  <section class="ac-section" id="kraft">
+    <h2 class="ac-h">Kraft</h2>
+    <div class="ac-grid ac-two">
+      <article class="ac-card" id="muskelkarte" data-embeddable>
+        <div class="ac-card-head"><h2>Muskelkarte</h2><span class="ac-pill">harte Sätze, 28 Tage</span></div>
+        <div class="ac-body dash-skeleton" data-draw="koerper" data-source="muskeln28"></div>
+        <div class="ac-figlabels"><span>vorne</span><span>hinten</span></div>
+        <div class="ac-scale"><span>wenig</span><i></i><span>viel</span></div>
+      </article>
+      <article class="ac-card" id="muskelliste" data-embeddable>
+        <div class="ac-card-head"><h2>Sätze je Muskel</h2><span class="ac-pill">Hauptmuskel 1, mitbeteiligt ½</span></div>
+        <ol class="ac-bars dash-skeleton" data-draw="muskelListe" data-source="muskeln28"></ol>
+      </article>
+    </div>
+    <div class="ac-grid ac-two">
+      <article class="ac-card ac-wide" id="maximum" data-embeddable>
+        <div class="ac-card-head">
+          <h2>Geschätztes Maximum</h2>
+          <select class="dash-select ac-select" data-draw="liftSelect" aria-label="Übung" data-source="bestwerte"></select>
+        </div>
+        <div class="ac-big ac-big-sm"><span data-draw="liftBest" data-source="bestwerte" data-field="best">—</span><small>kg bestes</small><span class="ac-chg" data-draw="liftChange" data-source="bestwerte" data-field="change">—</span></div>
+        <div class="ac-chart ac-h240 dash-skeleton" data-draw="liftChart" data-source="maxima"></div>
+        <p class="ac-note">Geschätztes Maximum nach Epley: Gewicht × (1 + Wdh. ÷ 30), bester Satz je Einheit. Aufwärmsätze zählen nicht.</p>
+      </article>
+      <article class="ac-card" id="bestwerte" data-embeddable>
+        <div class="ac-card-head"><h2>Fortschritt je Übung</h2><span class="ac-pill">erste Einheit → bestes</span></div>
+        <div class="ac-tablewrap">
+          <table class="ac-table" data-source="bestwerte" data-row-key="exercise">
+            <thead><tr><th data-field="exercise">Übung</th><th data-field="first">Start</th><th data-field="best">Bestes</th><th data-field="change">Plus</th></tr></thead>
+            <tbody data-draw="bestTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section" id="kalender">
+    <h2 class="ac-h">Kalender &amp; Plan</h2>
+    <div class="ac-grid ac-two">
+      <article class="ac-card ac-wide" id="monat" data-embeddable>
+        <div class="ac-card-head">
+          <h2 data-draw="kalTitel">—</h2>
+          <div class="ac-navbtns">
+            <button type="button" class="ac-iconbtn" data-cal="-1" aria-label="Voriger Monat">‹</button>
+            <button type="button" class="ac-iconbtn" data-cal="1" aria-label="Nächster Monat">›</button>
+          </div>
+        </div>
+        <div class="ac-calhead"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+        <div class="ac-cal dash-skeleton" data-draw="kalender" data-source="einheiten"></div>
+        <ul class="ac-legend ac-legend-cal" aria-label="Legende">
+          <li><i class="c-kraft"></i>Kraft</li><li><i class="c-ausdauer"></i>Ausdauer</li><li><i class="c-ball"></i>Volleyball</li><li><i class="c-ski"></i>Ski/Board</li><li><i class="c-klettern"></i>Klettern</li><li><i class="c-mobility"></i>Mobility</li>
+        </ul>
+      </article>
+      <article class="ac-card" id="naechstes" data-embeddable>
+        <div class="ac-card-head"><h2>Nächstes Training</h2><span class="ac-pill" data-draw="planDay" data-source="naechstes" data-field="day" data-row="0">—</span></div>
+        <p class="ac-meta">Nach <span data-draw="planAfter" data-source="naechstes" data-field="after" data-row="0">—</span> kommt im Wechsel Pull → Push → Beine dieser Tag.</p>
+        <ol class="ac-plan dash-skeleton" data-draw="plan" data-source="naechstes"></ol>
+        <p class="ac-note">8–12 Wdh., letzter Satz bis Versagen. Mehr als 12 → nächste Stufe, unter 8 → eine Stufe runter.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ac-section" id="erholung">
+    <h2 class="ac-h">Erholung</h2>
+    <p class="ac-lead">Die Uhr ist seit Anfang Dezember in Reparatur. Die letzte HRV-Messung ist vom <span data-draw="recHrvDate" data-source="erholung" data-field="hrvDate" data-row="0">—</span>, Ruhepuls und Schlaf sind bis <span data-draw="recSleepDate" data-source="erholung" data-field="sleepDate" data-row="0">—</span> erfasst.</p>
+    <div class="ac-grid ac-three">
+      <article class="ac-card ac-kpi" id="kpi-hrv">
+        <div class="ac-card-head"><h2>HRV</h2><span class="ac-pill">7-Tage-Schnitt</span></div>
+        <div class="ac-big"><span data-draw="recHrv" data-source="erholung" data-field="hrvWeekly" data-row="0">—</span><small>ms</small></div>
+        <p class="ac-meta">Normalbereich <span data-draw="recBand" data-source="erholung" data-field="band" data-row="0">—</span> ms</p>
+      </article>
+      <article class="ac-card ac-kpi" id="kpi-rhr">
+        <div class="ac-card-head"><h2>Ruhepuls</h2><span class="ac-pill">7-Tage-Schnitt</span></div>
+        <div class="ac-big"><span data-draw="recRhr" data-source="erholung" data-field="rhrAvg" data-row="0">—</span><small>bpm</small></div>
+        <p class="ac-meta">im September im Schnitt <span data-draw="recRhrSep" data-source="erholung" data-field="rhrSep" data-row="0">—</span> bpm</p>
+      </article>
+      <article class="ac-card ac-kpi" id="kpi-schlaf">
+        <div class="ac-card-head"><h2>Schlaf</h2><span class="ac-pill">7-Nächte-Schnitt</span></div>
+        <div class="ac-big"><span data-draw="recSleep" data-source="erholung" data-field="sleepAvg" data-row="0">—</span><small>Stunden</small></div>
+        <p class="ac-meta">Schlafscore im Schnitt <span data-draw="recScore" data-source="erholung" data-field="scoreAvg" data-row="0">—</span></p>
+      </article>
+    </div>
+    <div class="ac-grid ac-two">
+      <article class="ac-card ac-wide" id="hrv" data-embeddable>
+        <div class="ac-card-head"><h2>HRV pro Nacht</h2><span class="ac-pill">Band = dein Normalbereich</span></div>
+        <ul class="ac-legend"><li><i class="c-hrv"></i>Nacht</li><li><i class="c-hrvw"></i>7-Tage-Schnitt</li><li><i class="c-band"></i>Normalbereich</li></ul>
+        <div class="ac-chart ac-h220 dash-skeleton" data-draw="hrvChart" data-source="hrvAlle"></div>
+      </article>
+      <article class="ac-card" id="ruhepuls" data-embeddable>
+        <div class="ac-card-head"><h2>Ruhepuls</h2><span class="ac-pill">bpm</span></div>
+        <div class="ac-chart ac-h220 dash-skeleton" data-draw="rhrChart" data-source="rhr"></div>
+      </article>
+    </div>
+    <article class="ac-card" id="schlaf" data-embeddable>
+      <div class="ac-card-head"><h2>Schlaf pro Nacht</h2><span class="ac-pill">Farbe = Schlafscore</span></div>
+      <div class="ac-chart ac-h200 dash-skeleton" data-draw="schlafChart" data-source="sleep"></div>
+    </article>
+  </section>
+
+  <section class="ac-section" id="ski">
+    <h2 class="ac-h">Ski &amp; Board</h2>
+    <div class="ac-grid ac-two">
+      <article class="ac-card" id="skikarte" data-embeddable>
+        <div class="ac-card-head"><h2>SuperSkiCard 2026/27</h2><span class="ac-pill">890 €</span></div>
+        <div class="ac-big"><span data-draw="skiSaved" data-source="skisumme" data-field="saved" data-row="0">—</span><small>über Tageskarten drin</small></div>
+        <div class="ac-progress" data-draw="skiBar" data-source="skisumme" data-field="pct" data-row="0"></div>
+        <p class="ac-meta">Bei Tageskarten um 60 € noch etwa <b data-draw="skiDaysLeft" data-source="skisumme" data-field="daysLeft" data-row="0">—</b> Skitage, bis sie sich ganz gerechnet hat.</p>
+      </article>
+      <article class="ac-card ac-wide" id="skitage" data-embeddable>
+        <div class="ac-card-head"><h2>Skitage</h2><span class="ac-pill">Preis der Tageskarte</span></div>
+        <div class="ac-tablewrap">
+          <table class="ac-table ac-table-ski" data-source="ski" data-row-key="date">
+            <thead><tr><th data-field="date">Datum</th><th data-field="resort">Skigebiet</th><th data-field="hoursOnMountain">Stunden</th><th data-field="ticketEur">Karte</th></tr></thead>
+            <tbody data-draw="skiTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="ac-foot">
+    <span>Verschlüsselt · nur mit deinem Passwort lesbar</span>
+    <button type="button" data-lock>Sperren</button>
+  </footer>
+
+  <nav class="ac-dock" aria-label="Bereiche">
+    <a href="#ueberblick" class="ac-dock-btn" aria-label="Überblick"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg></a>
+    <a href="#kraft" class="ac-dock-btn" aria-label="Kraft"><svg viewBox="0 0 24 24"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg></a>
+    <a href="#kalender" class="ac-dock-btn" aria-label="Kalender und Plan"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></a>
+    <a href="#erholung" class="ac-dock-btn" aria-label="Erholung"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg></a>
+    <a href="#ski" class="ac-dock-btn" aria-label="Ski und Board"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3zm0 5l-3.8 7h7.6z"/></svg></a>
+  </nav>
+</div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="shim.js"></script>
+<script src="calcs.js"></script>
+<script src="draw.js"></script>
+<script src="draw2.js"></script>
+<script src="nav.js"></script>
+<script src="unlock.js"></script>
+</body>
+</html>

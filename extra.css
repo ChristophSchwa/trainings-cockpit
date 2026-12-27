@@ -1,0 +1,32 @@
+:root {
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { margin: 0; background: #070d22; }
+body { -webkit-font-smoothing: antialiased; }
+.dash-skeleton { position: relative; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after { content: ""; position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.09), rgba(255,255,255,0.04)); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .dash-skeleton::after { animation: ac-shimmer 1.4s linear infinite; } }
+@keyframes ac-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.dash-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14px; padding: 7px 34px 7px 12px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c8d4f5' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; }
+.ac-lock { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(900px 500px at 60% 10%, rgba(90,140,255,0.25), transparent 60%), linear-gradient(180deg, rgba(7,12,32,0.55), rgba(5,9,24,0.95)), url("hintergrund.jpg") center / cover; }
+.ac-lock[hidden] { display: none; }
+.ac-lock-card { width: min(380px, 100%); background: rgba(16,26,58,0.62); border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 26px 22px 20px;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #eef3ff; font-family: var(--font-anthropic-sans); box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+.ac-lock-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.ac-lock-card p { margin: 0 0 16px; font-size: 14px; color: rgba(220,230,255,0.7); line-height: 1.45; }
+.ac-lock-card input[type=password] { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: #eef3ff; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 12px 14px; outline: none; }
+.ac-lock-card input[type=password]:focus { border-color: #7cc4ff; }
+.ac-lock-row { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; font-size: 13px; color: rgba(220,230,255,0.75); }
+.ac-lock-btn { width: 100%; font: inherit; font-size: 15px; font-weight: 500; color: #08122c; background: #7cc4ff; border: 0; border-radius: 12px; padding: 12px; cursor: pointer; }
+.ac-lock-btn:disabled { opacity: 0.6; }
+.ac-lock-msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: #ffb3b3; }
+.ac-lock-msg:empty { display: none; }
+.ac-foot { display: flex; justify-content: center; gap: 14px; margin-top: 18px; font-size: 12px; color: rgba(220,230,255,0.45); }
+.ac-foot button { font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
+html.is-locked .ac { filter: blur(6px); }
