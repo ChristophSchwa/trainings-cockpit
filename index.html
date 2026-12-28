@@ -11,9 +11,9 @@
 <title>Trainings-Cockpit</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=202612272357">
-<link rel="stylesheet" href="extra.css?v=202612272357">
-<link rel="stylesheet" href="glass.css?v=202612272357">
+<link rel="stylesheet" href="style.css?v=202612280106">
+<link rel="stylesheet" href="extra.css?v=202612280106">
+<link rel="stylesheet" href="glass.css?v=202612280106">
 </head>
 <body>
 <div class="ac-lock" id="lock" hidden>
@@ -235,10 +235,16 @@
         <div class="ac-chart ac-h220 dash-skeleton" data-draw="rhrChart" data-source="rhr"></div>
       </article>
     </div>
-    <article class="ac-card" id="schlaf" data-embeddable>
-      <div class="ac-card-head"><h2>Schlaf pro Nacht</h2><span class="ac-pill">Farbe = Schlafscore</span></div>
-      <div class="ac-chart ac-h200 dash-skeleton" data-draw="schlafChart" data-source="sleep"></div>
-    </article>
+    <div class="ac-grid ac-two">
+      <article class="ac-card ac-wide" id="schlaf" data-embeddable>
+        <div class="ac-card-head"><h2>Schlaf pro Nacht</h2><span class="ac-pill">Farbe = Schlafscore</span></div>
+        <div class="ac-chart ac-h200 dash-skeleton" data-draw="schlafChart" data-source="sleep"></div>
+      </article>
+      <article class="ac-card" id="beweglichkeit">
+        <div class="ac-card-head"><h2>Beweglichkeit</h2><span class="ac-pill">GOWOD-Test</span></div>
+        <div class="dash-skeleton ac-mob" data-draw="gowod"></div>
+      </article>
+    </div>
     </section>
   <section class="ac-page" id="ski" data-page="ski" aria-label="Ski" hidden>
     <header class="ac-pagehead">
@@ -268,13 +274,13 @@
   <footer class="ac-foot"><span>Verschlüsselt · nur mit deinem Passwort lesbar</span></footer>
 </div>
 </div>
-<script src="vendor/d3.min.js?v=202612272357"></script>
-<script src="shim.js?v=202612272357"></script>
-<script src="calcs.js?v=202612272357"></script>
-<script src="draw.js?v=202612272357"></script>
-<script src="draw2.js?v=202612272357"></script>
-<script src="draw3.js?v=202612272357"></script>
-<script src="nav.js?v=202612272357"></script>
-<script src="unlock.js?v=202612272357"></script>
+<script src="vendor/d3.min.js?v=202612280106"></script>
+<script src="shim.js?v=202612280106"></script>
+<script src="calcs.js?v=202612280106"></script>
+<script src="draw.js?v=202612280106"></script>
+<script src="draw2.js?v=202612280106"></script>
+<script src="draw3.js?v=202612280106"></script>
+<script src="nav.js?v=202612280106"></script>
+<script src="unlock.js?v=202612280106"></script>
 </body>
 </html>

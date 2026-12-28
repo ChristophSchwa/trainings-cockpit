@@ -42,6 +42,7 @@
       const top = el('span', 'ac-trtop');
       const chip = el('span', 'ac-trchip', t.category === 'Ski' ? t.label.replace('Ski · ', '') : t.label); chip.style.background = A.col[t.category];
       top.append(chip, el('span', 'ac-trcat', catName(t.category)));
+      for (const g of t.tags || []) top.append(el('span', 'ac-trtag', g));
       main.append(top, el('span', 'ac-trmeta', metaLine(t)));
       a.append(day, main, el('span', 'ac-trgo', '›'));
       li.appendChild(a); ul.appendChild(li);
@@ -57,6 +58,7 @@
     if (!t) { box.replaceChildren(el('p', 'ac-meta', rows().length ? 'Dieses Training gibt es nicht.' : '—')); return; }
     const chip = el('span', 'ac-trchip', t.label); chip.style.background = A.col[t.category];
     const head = el('div', 'ac-card-head'); head.append(el('h2', null, longDate(t.date)), chip);
+    const tagRow = el('div', 'ac-trtags'); for (const g of t.tags || []) tagRow.append(el('span', 'ac-trtag', g));
     const stats = el('div', 'ac-trstats');
     const stat = (v, l) => { const s = el('div', 'ac-trstat'); s.append(el('b', null, v), el('small', null, l)); stats.appendChild(s); };
     if (t.sets) { stat(String(t.exercises), 'Übungen'); stat(String(t.sets), 'Arbeitssätze'); stat(A.f0(t.reps), 'Wiederholungen'); stat(A.f0(t.volumeKg) + '\u00a0kg', 'Volumen'); }
@@ -76,6 +78,7 @@
       }
     }
     const parts = [head];
+    if (tagRow.children.length) parts.push(tagRow);
     if (stats.children.length) parts.push(stats);
     const notes = [sk ? sk.note : t.note, sk && sk.priceNote ? 'Karte: ' + sk.priceNote : null, t.source === 'Chat' ? 'aus dem Chat' : 'aufgezeichnet mit Garmin'].filter(Boolean).join(' · ');
     parts.push(el('p', 'ac-meta', notes));
@@ -131,6 +134,25 @@
       c.append(...parts);
       return c;
     }));
+  });
+
+  // Beweglichkeit (GOWOD-Test)
+  dash.draw('gowod', (box) => {
+    const d = dash.data('mobility');
+    A.ready(box, d);
+    if (d.status !== 'ok' || !d.data.length) { box.replaceChildren(); return; }
+    const t = d.data[d.data.length - 1];
+    const big = el('div', 'ac-big'); big.append(document.createTextNode(String(t.gesamt)), el('small', null, '% gesamt · Test vom ' + A.dm(t.date)));
+    const ol = el('ol', 'ac-bars ac-bars-mob');
+    const col = d3.scaleLinear().domain([15, 50, 85]).range(['#ff8a8a', '#ffd166', '#6fe3a1']).clamp(true);
+    for (const r of t.bereiche) {
+      const li = el('li'), tr = el('span', 'tr'), fl = el('span', 'fl');
+      fl.style.display = 'block'; fl.style.width = r.wert + '%'; fl.style.background = col(r.wert); tr.appendChild(fl);
+      li.append(el('span', 'nm', r.name), tr, el('span', 'vl', r.wert + ' %'));
+      ol.appendChild(li);
+    }
+    const weakest = [...t.bereiche].sort((a, b) => a.wert - b.wert)[0];
+    box.replaceChildren(big, ol, el('p', 'ac-meta', 'Engpass: ' + weakest.name + ' (' + weakest.wert + ' %). Nächster Test um den ' + A.dm(t.retest)));
   });
 
   // Filter und Blättern

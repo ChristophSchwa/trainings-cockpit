@@ -26,7 +26,7 @@ dash.calc('einheiten', {
     for (const s of ski) {
       rows.push({ date: s.date, label: 'Ski · ' + s.resort, category: 'Ski', durationMin: s.hoursOnMountain ? Math.round(s.hoursOnMountain * 60) : null, source: s.recorded ? 'Garmin' : 'Chat', note: s.recorded ? 'aufgezeichnet' + (s.runs != null ? ', ' + s.runs + ' Abfahrten' : '') : 'nicht aufgezeichnet' });
     }
-    for (const c of chat) rows.push({ date: c.date, label: c.label, category: c.category, durationMin: c.durationMin ?? null, source: 'Chat', note: c.note || null });
+    for (const c of chat) rows.push({ date: c.date, label: c.label, category: c.category, durationMin: c.durationMin ?? null, source: 'Chat', note: c.note || null, tags: c.tags || [] });
     rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     const n = {};
     for (const r of rows) { n[r.date] = (n[r.date] || 0) + 1; r.id = r.date + '-' + n[r.date]; }
@@ -227,7 +227,12 @@ dash.calc('trainings', {
     return [...einheiten].reverse().map((e) => {
       const sets = e.category === 'Kraft' ? (byDate.get(e.date) || []) : [];
       const work = sets.filter((s) => !s.warmup && s.reps >= 1);
-      return { ...e, exercises: new Set(sets.map((s) => s.exercise)).size, sets: work.length,
+      const ex = [...new Set(sets.map((s) => s.exercise))];
+      const abs = new Set(sets.filter((s) => s.muscle === 'Bauch').map((s) => s.exercise)).size;
+      const tags = [...(e.tags || [])];
+      if (ex.some((x) => ['Plyo-Liegestütze', 'Medizinball-Slam', 'Box Jumps'].includes(x)) && !tags.includes('Plyo')) tags.unshift('Plyo');
+      if (abs >= 2) tags.unshift('Core');
+      return { ...e, tags, exercises: new Set(sets.map((s) => s.exercise)).size, sets: work.length,
         reps: work.reduce((a, s) => a + s.reps, 0), volumeKg: Math.round(work.reduce((a, s) => a + (s.kg > 0 ? s.kg * s.reps : 0), 0)) };
     });
   },
