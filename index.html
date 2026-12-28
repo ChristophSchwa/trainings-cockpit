@@ -11,9 +11,9 @@
 <title>Trainings-Cockpit</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=202612280106">
-<link rel="stylesheet" href="extra.css?v=202612280106">
-<link rel="stylesheet" href="glass.css?v=202612280106">
+<link rel="stylesheet" href="style.css?v=202612280116">
+<link rel="stylesheet" href="extra.css?v=202612280116">
+<link rel="stylesheet" href="glass.css?v=202612280116">
 </head>
 <body>
 <div class="ac-lock" id="lock" hidden>
@@ -110,13 +110,66 @@
         <p class="ac-sub"><span data-draw="trCount">—</span> Einheiten seit September, davon <span data-draw="trKraft">—</span> Krafttrainings mit allen Sätzen. Tippe auf ein Training für die Details.</p>
       </header>
       <article class="ac-card" id="trainingsliste">
-        <div class="ac-trfilters" role="group" aria-label="Nach Sportart filtern">
-          <button type="button" class="ac-fbtn" data-trfilter="alle" aria-pressed="true">Alle</button>
-          <button type="button" class="ac-fbtn" data-trfilter="Kraft" aria-pressed="false">Kraft</button>
-          <button type="button" class="ac-fbtn" data-trfilter="Ballsport" aria-pressed="false">Volleyball</button>
-          <button type="button" class="ac-fbtn" data-trfilter="Ski" aria-pressed="false">Ski/Board</button>
-          <button type="button" class="ac-fbtn" data-trfilter="Ausdauer" aria-pressed="false">Ausdauer</button>
-          <button type="button" class="ac-fbtn" data-trfilter="Klettern" aria-pressed="false">Klettern</button>
+        <div class="ac-trbar">
+          <button type="button" class="ac-fbtn ac-trtoggle" data-trtoggle aria-expanded="false" aria-controls="trpanel">Filter &amp; Sortierung<span data-trcount></span></button>
+          <div class="ac-trpanel" id="trpanel">
+          <div class="ac-trgroup">
+            <span class="ac-trlabel" id="trl-cat">Sportart</span>
+            <div class="ac-trchips" role="group" aria-labelledby="trl-cat">
+              <button type="button" class="ac-fbtn" data-trcat="alle" aria-pressed="true">Alle</button>
+              <button type="button" class="ac-fbtn" data-trcat="Kraft" aria-pressed="false">Kraft</button>
+              <button type="button" class="ac-fbtn" data-trcat="Ballsport" aria-pressed="false">Volleyball</button>
+              <button type="button" class="ac-fbtn" data-trcat="Ski" aria-pressed="false">Ski/Board</button>
+              <button type="button" class="ac-fbtn" data-trcat="Ausdauer" aria-pressed="false">Ausdauer</button>
+              <button type="button" class="ac-fbtn" data-trcat="Klettern" aria-pressed="false">Klettern</button>
+            </div>
+          </div>
+          <div class="ac-trrow2">
+            <div class="ac-trgroup">
+              <span class="ac-trlabel" id="trl-split">Krafttyp</span>
+              <div class="ac-trchips" role="group" aria-labelledby="trl-split">
+                <button type="button" class="ac-fbtn" data-trsplit="Push" aria-pressed="false">Push</button>
+                <button type="button" class="ac-fbtn" data-trsplit="Pull" aria-pressed="false">Pull</button>
+                <button type="button" class="ac-fbtn" data-trsplit="Beine" aria-pressed="false">Beine</button>
+              </div>
+            </div>
+            <div class="ac-trgroup">
+              <span class="ac-trlabel" id="trl-tag">Extras</span>
+              <div class="ac-trchips" role="group" aria-labelledby="trl-tag">
+                <button type="button" class="ac-fbtn ac-fbtn-tag" data-trtag="Core" aria-pressed="false">Core</button>
+                <button type="button" class="ac-fbtn ac-fbtn-tag" data-trtag="Plyo" aria-pressed="false">Plyo</button>
+                <button type="button" class="ac-fbtn ac-fbtn-tag" data-trtag="Handstand" aria-pressed="false">Handstand</button>
+                <button type="button" class="ac-fbtn ac-fbtn-tag" data-trtag="Mobility" aria-pressed="false">Mobility</button>
+                <button type="button" class="ac-fbtn ac-fbtn-tag" data-trtag="Cardio" aria-pressed="false">Cardio</button>
+              </div>
+            </div>
+          </div>
+          <div class="ac-trselects">
+            <label class="ac-trsel ac-trsel-ex"><span class="ac-trlabel">Übung</span>
+              <select data-trsel="ex"><option value="">Alle Übungen</option></select></label>
+            <label class="ac-trsel"><span class="ac-trlabel">Zeitraum</span>
+              <select data-trsel="range">
+                <option value="all">Gesamt</option>
+                <option value="7">Letzte 7 Tage</option>
+                <option value="28">Letzte 4 Wochen</option>
+                <option value="90">Letzte 3 Monate</option>
+              </select></label>
+            <label class="ac-trsel"><span class="ac-trlabel">Sortieren nach</span>
+              <select data-trsel="sort">
+                <option value="date">Datum</option>
+                <option value="sets">Sätze</option>
+                <option value="volumeKg">Volumen</option>
+                <option value="reps">Wiederholungen</option>
+                <option value="exercises">Übungen</option>
+                <option value="durationMin">Dauer</option>
+              </select></label>
+            <button type="button" class="ac-fbtn ac-trdir" data-trdir>Neueste zuerst</button>
+          </div>
+          </div>
+          <div class="ac-trresult">
+            <span data-draw="trResult">—</span>
+            <button type="button" class="ac-trreset" data-trreset hidden>Filter zurücksetzen</button>
+          </div>
         </div>
         <div class="ac-trlist dash-skeleton" data-draw="trainingsListe"></div>
       </article>
@@ -274,13 +327,13 @@
   <footer class="ac-foot"><span>Verschlüsselt · nur mit deinem Passwort lesbar</span></footer>
 </div>
 </div>
-<script src="vendor/d3.min.js?v=202612280106"></script>
-<script src="shim.js?v=202612280106"></script>
-<script src="calcs.js?v=202612280106"></script>
-<script src="draw.js?v=202612280106"></script>
-<script src="draw2.js?v=202612280106"></script>
-<script src="draw3.js?v=202612280106"></script>
-<script src="nav.js?v=202612280106"></script>
-<script src="unlock.js?v=202612280106"></script>
+<script src="vendor/d3.min.js?v=202612280116"></script>
+<script src="shim.js?v=202612280116"></script>
+<script src="calcs.js?v=202612280116"></script>
+<script src="draw.js?v=202612280116"></script>
+<script src="draw2.js?v=202612280116"></script>
+<script src="draw3.js?v=202612280116"></script>
+<script src="nav.js?v=202612280116"></script>
+<script src="unlock.js?v=202612280116"></script>
 </body>
 </html>

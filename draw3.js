@@ -9,43 +9,133 @@
   const longDate = (s) => { const d = A.day(s); return WT[d.getUTCDay()] + ', ' + d.getUTCDate() + '. ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
   const shortDay = (s) => WT[A.day(s).getUTCDay()].slice(0, 2);
   const catName = (c) => A.catName[c] || c;
-  A.trFilter = A.trFilter || 'alle';
+  // Filter- und Sortierzustand, im Browser gemerkt
+  const DEF = { cat: 'alle', split: '', tags: [], ex: '', range: 'all', sort: 'date', dir: 'desc' };
+  const load = () => { try { return { ...DEF, ...JSON.parse(localStorage.getItem('tc-trfilter') || '{}') }; } catch (e) { return { ...DEF }; } };
+  const F = (A.trf = A.trf || load());
+  const save = () => { try { localStorage.setItem('tc-trfilter', JSON.stringify(F)); } catch (e) { /* egal */ } };
   const rows = () => { const d = dash.data('trainings'); return d.status === 'ok' ? d.data : []; };
+
+  // Extras: Name, Farbe und Filtergruppe
+  const TAG = { Core: '#ff9a85', Plyo: '#ffc94d', Handstand: '#cdb0ff', Mobility: '#5fe3b9', Cardio: '#6fd6ff' };
+  const kind = (g) => (g.startsWith('Mobility') ? 'Mobility' : g.startsWith('Laufband') ? 'Cardio' : g);
+  const tagEl = (g) => { const s = el('span', 'ac-tag', g); s.style.setProperty('--c', TAG[kind(g)] || '#d5ddef'); return s; };
+  A.tagEl = tagEl;
+
+  const METRIC = {
+    sets: { name: 'Sätzen', fmt: (v) => A.f0(v), unit: 'Sätze' },
+    volumeKg: { name: 'Volumen', fmt: (v) => A.f0(v), unit: 'kg' },
+    reps: { name: 'Wiederholungen', fmt: (v) => A.f0(v), unit: 'Wdh.' },
+    exercises: { name: 'Übungen', fmt: (v) => A.f0(v), unit: 'Übungen' },
+    durationMin: { name: 'Dauer', fmt: (v) => (v >= 60 ? Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') : String(v)), unit: (v) => (v >= 60 ? 'h' : 'min') },
+  };
+  const metricOf = (t, k) => { const v = t[k]; return k === 'durationMin' ? (v || null) : (t.sets ? v : null); };
+
+  const today = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+  const daysAgo = (n) => { const d = A.day(today()); d.setUTCDate(d.getUTCDate() - n + 1); return d.toISOString().slice(0, 10); };
+  const inRange = (t) => {
+    if (F.range === 'all') return true;
+    if (F.range.startsWith('m:')) return t.date.startsWith(F.range.slice(2));
+    return t.date >= daysAgo(Number(F.range));
+  };
+  const matches = (t) => (F.cat === 'alle' || t.category === F.cat)
+    && (!F.split || t.split === F.split)
+    && (!F.tags.length || F.tags.some((k) => (t.tags || []).some((g) => kind(g) === k)))
+    && (!F.ex || (t.exList || []).includes(F.ex))
+    && inRange(t);
+  const active = () => F.cat !== 'alle' || F.split || F.tags.length || F.ex || F.range !== 'all' || F.sort !== 'date' || F.dir !== 'desc';
+
+  const setText = (sel, s) => { const e = document.querySelector(sel); if (e) e.textContent = s; };
+  const syncBar = () => {
+    const press = (attr, on) => document.querySelectorAll('[' + attr + ']').forEach((b) => b.setAttribute('aria-pressed', String(on(b.getAttribute(attr)))));
+    press('data-trcat', (v) => v === F.cat);
+    press('data-trsplit', (v) => v === F.split);
+    press('data-trtag', (v) => F.tags.includes(v));
+    const r = rows();
+    // Übungen und Monate aus den Daten
+    const exSel = document.querySelector('[data-trsel="ex"]');
+    if (exSel && r.length && exSel.options.length < 2) {
+      const n = new Map();
+      for (const t of r) for (const x of t.exList || []) n.set(x, (n.get(x) || 0) + 1);
+      for (const x of [...n.keys()].sort((p, q) => p.localeCompare(q, 'de'))) exSel.append(new Option(x + ' (' + n.get(x) + ')', x));
+    }
+    const rgSel = document.querySelector('[data-trsel="range"]');
+    if (rgSel && r.length && !rgSel.querySelector('[value^="m:"]')) {
+      const g = document.createElement('optgroup'); g.label = 'Monat';
+      for (const m of [...new Set(r.map((t) => t.date.slice(0, 7)))]) g.append(new Option(MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4), 'm:' + m));
+      rgSel.append(g);
+    }
+    for (const [k, s] of [['ex', exSel], ['range', rgSel], ['sort', document.querySelector('[data-trsel="sort"]')]]) {
+      if (!s) continue;
+      if ([...s.options].some((o) => o.value === F[k])) s.value = F[k]; else { F[k] = DEF[k]; s.value = DEF[k]; }
+    }
+    setText('[data-trdir]', F.sort === 'date' ? (F.dir === 'desc' ? 'Neueste zuerst' : 'Älteste zuerst') : (F.dir === 'desc' ? 'Meiste zuerst' : 'Wenigste zuerst'));
+    const rb = document.querySelector('[data-trreset]'); if (rb) rb.hidden = !active();
+    const n = (F.cat !== 'alle') + !!F.split + F.tags.length + !!F.ex + (F.range !== 'all') + (F.sort !== 'date' || F.dir !== 'desc');
+    setText('[data-trcount]', n ? ' · ' + n + ' aktiv' : '');
+  };
+
   const metaLine = (t) => {
-    if (t.sets) return t.exercises + ' Übungen · ' + t.sets + ' Sätze · ' + A.f0(t.volumeKg) + '\u00a0kg';
+    if (F.ex && t.top && t.top[F.ex]) { const [r, kg] = t.top[F.ex]; return F.ex + ': bester Satz ' + r + (kg > 0 ? ' × ' + A.fn(kg) + '\u00a0kg' : ' Wdh.'); }
+    if (t.sets) return t.exercises + ' Übungen · ' + t.sets + ' Sätze · ' + A.f0(t.volumeKg) + '\u00a0kg' + (t.durationMin ? ' · ' + dur(t.durationMin) : '');
     const parts = [dur(t.durationMin), t.category === 'Kraft' ? 'ohne Einzelsätze' : null, t.note].filter(Boolean);
     return parts.join(' · ') || catName(t.category);
   };
 
   dash.draw('trCount', (e) => { e.textContent = rows().length ? A.f0(rows().length) : '—'; });
   dash.draw('trKraft', (e) => { e.textContent = rows().length ? A.f0(rows().filter((t) => t.sets).length) : '—'; });
+  dash.draw('trResult', (e) => {
+    const r = rows(); if (!r.length) { e.textContent = '—'; return; }
+    const n = r.filter(matches).length;
+    e.textContent = n === r.length ? r.length + ' Einheiten' : n + ' von ' + r.length + ' Einheiten';
+  });
+
+  const rowEl = (t, metric) => {
+    const li = el('li'), a = el('a', 'ac-trrow' + (metric ? ' has-metric' : ''));
+    a.href = '#trainings/' + t.id;
+    const dd = A.day(t.date);
+    const day = el('span', 'ac-trday' + (metric ? ' is-full' : ''));
+    day.append(el('b', null, metric ? dd.getUTCDate() + '.' + (dd.getUTCMonth() + 1) + '.' : String(dd.getUTCDate())), el('small', null, shortDay(t.date)));
+    const main = el('span', 'ac-trmain'), top = el('span', 'ac-trtop');
+    const chip = el('span', 'ac-trchip', t.category === 'Ski' ? t.label.replace('Ski · ', '') : t.label); chip.style.background = A.col[t.category];
+    top.append(chip, el('span', 'ac-trcat', catName(t.category)));
+    for (const g of t.tags || []) top.append(tagEl(g));
+    main.append(top, el('span', 'ac-trmeta', metaLine(t)));
+    a.append(day, main);
+    if (metric) {
+      const v = metricOf(t, F.sort), m = METRIC[F.sort], box = el('span', 'ac-trval');
+      if (v != null) box.append(el('b', null, m.fmt(v)), el('small', null, typeof m.unit === 'function' ? m.unit(v) : m.unit));
+      else box.append(el('small', null, '—'));
+      a.append(box);
+    }
+    a.append(el('span', 'ac-trgo', '›'));
+    li.appendChild(a); return li;
+  };
 
   dash.draw('trainingsListe', (box) => {
     const d = dash.data('trainings');
     A.ready(box, d);
     if (A.fail(box, d)) return;
-    const list = d.data.filter((t) => A.trFilter === 'alle' || t.category === A.trFilter);
-    document.querySelectorAll('[data-trfilter]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-trfilter') === A.trFilter)));
+    syncBar();
+    const list = d.data.filter(matches);
     const out = [];
-    let month = null, ul = null;
-    for (const t of list) {
-      const m = t.date.slice(0, 7);
-      if (m !== month) {
-        month = m;
-        out.push(el('h3', 'ac-trmonth', MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4)));
-        ul = el('ul', 'ac-trrows'); out.push(ul);
+    if (F.sort === 'date') {
+      const ordered = F.dir === 'desc' ? list : [...list].reverse();
+      let month = null, ul = null;
+      for (const t of ordered) {
+        const m = t.date.slice(0, 7);
+        if (m !== month) { month = m; out.push(el('h3', 'ac-trmonth', MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4))); ul = el('ul', 'ac-trrows'); out.push(ul); }
+        ul.appendChild(rowEl(t, false));
       }
-      const li = el('li'), a = el('a', 'ac-trrow');
-      a.href = '#trainings/' + t.id;
-      const day = el('span', 'ac-trday'); day.append(el('b', null, String(A.day(t.date).getUTCDate())), el('small', null, shortDay(t.date)));
-      const main = el('span', 'ac-trmain');
-      const top = el('span', 'ac-trtop');
-      const chip = el('span', 'ac-trchip', t.category === 'Ski' ? t.label.replace('Ski · ', '') : t.label); chip.style.background = A.col[t.category];
-      top.append(chip, el('span', 'ac-trcat', catName(t.category)));
-      for (const g of t.tags || []) top.append(el('span', 'ac-trtag', g));
-      main.append(top, el('span', 'ac-trmeta', metaLine(t)));
-      a.append(day, main, el('span', 'ac-trgo', '›'));
-      li.appendChild(a); ul.appendChild(li);
+    } else {
+      const k = F.sort, sgn = F.dir === 'desc' ? -1 : 1;
+      const has = list.filter((t) => metricOf(t, k) != null).sort((p, q) => sgn * (metricOf(p, k) - metricOf(q, k)) || (p.date < q.date ? 1 : -1));
+      const rest = list.filter((t) => metricOf(t, k) == null);
+      if (has.length) { const ul = el('ul', 'ac-trrows'); has.forEach((t) => ul.appendChild(rowEl(t, true))); out.push(el('h3', 'ac-trmonth', 'Nach ' + METRIC[k].name), ul); }
+      if (rest.length) {
+        const ul = el('ul', 'ac-trrows is-dim'); rest.forEach((t) => ul.appendChild(rowEl(t, true)));
+        out.push(el('h3', 'ac-trmonth', k === 'durationMin' ? 'Ohne Dauer' : 'Ohne Einzelsätze'), ul);
+      }
     }
     if (!list.length) out.push(el('p', 'ac-note', 'Keine Einheiten in dieser Auswahl.'));
     box.replaceChildren(...out);
@@ -58,7 +148,7 @@
     if (!t) { box.replaceChildren(el('p', 'ac-meta', rows().length ? 'Dieses Training gibt es nicht.' : '—')); return; }
     const chip = el('span', 'ac-trchip', t.label); chip.style.background = A.col[t.category];
     const head = el('div', 'ac-card-head'); head.append(el('h2', null, longDate(t.date)), chip);
-    const tagRow = el('div', 'ac-trtags'); for (const g of t.tags || []) tagRow.append(el('span', 'ac-trtag', g));
+    const tagRow = el('div', 'ac-trtags'); for (const g of t.tags || []) tagRow.append(tagEl(g));
     const stats = el('div', 'ac-trstats');
     const stat = (v, l) => { const s = el('div', 'ac-trstat'); s.append(el('b', null, v), el('small', null, l)); stats.appendChild(s); };
     if (t.sets) { stat(String(t.exercises), 'Übungen'); stat(String(t.sets), 'Arbeitssätze'); stat(A.f0(t.reps), 'Wiederholungen'); stat(A.f0(t.volumeKg) + '\u00a0kg', 'Volumen'); }
@@ -156,7 +246,24 @@
   });
 
   // Filter und Blättern
-  document.querySelectorAll('[data-trfilter]').forEach((b) => b.addEventListener('click', () => { A.trFilter = b.getAttribute('data-trfilter'); dash.draw('trainingsListe'); }));
+  document.querySelectorAll('[data-trtoggle]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open)); b.closest('.ac-trbar').classList.toggle('is-open', open);
+  }));
+  const redraw = () => { save(); dash.draw('trainingsListe'); dash.draw('trResult'); };
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach((b) => b.addEventListener('click', () => { fn(b); redraw(); }));
+  const KRAFT_ONLY = () => { F.split = ''; F.tags = []; F.ex = ''; };
+  on('[data-trcat]', (b) => { F.cat = b.getAttribute('data-trcat'); if (F.cat !== 'Kraft' && F.cat !== 'alle') KRAFT_ONLY(); });
+  on('[data-trsplit]', (b) => { const v = b.getAttribute('data-trsplit'); F.split = F.split === v ? '' : v; if (F.split) F.cat = 'Kraft'; });
+  on('[data-trtag]', (b) => { const v = b.getAttribute('data-trtag'); F.tags = F.tags.includes(v) ? F.tags.filter((x) => x !== v) : [...F.tags, v]; if (F.tags.length) F.cat = 'Kraft'; });
+  on('[data-trdir]', () => { F.dir = F.dir === 'desc' ? 'asc' : 'desc'; });
+  on('[data-trreset]', () => { Object.assign(F, DEF, { tags: [] }); });
+  document.querySelectorAll('[data-trsel]').forEach((s) => s.addEventListener('change', () => {
+    const k = s.getAttribute('data-trsel'); F[k] = s.value;
+    if (k === 'ex' && F.ex) F.cat = 'Kraft';
+    if (k === 'sort') F.dir = 'desc';
+    redraw();
+  }));
   document.querySelectorAll('[data-trstep]').forEach((b) => b.addEventListener('click', () => {
     const r = rows(), i = r.findIndex((t) => t.id === A.trainingId), j = i + Number(b.getAttribute('data-trstep'));
     if (i < 0 || j < 0 || j >= r.length) return;

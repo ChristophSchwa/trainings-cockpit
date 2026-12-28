@@ -232,7 +232,14 @@ dash.calc('trainings', {
       const tags = [...(e.tags || [])];
       if (ex.some((x) => ['Plyo-Liegestütze', 'Medizinball-Slam', 'Box Jumps'].includes(x)) && !tags.includes('Plyo')) tags.unshift('Plyo');
       if (abs >= 2) tags.unshift('Core');
-      return { ...e, tags, exercises: new Set(sets.map((s) => s.exercise)).size, sets: work.length,
+      const top = {};
+      for (const s of work) {
+        const v = s.kg > 0 ? s.kg * (1 + s.reps / 30) : s.reps / 100, cur = top[s.exercise];
+        if (!cur || v > cur[2]) top[s.exercise] = [s.reps, s.kg, v];
+      }
+      for (const k in top) top[k] = top[k].slice(0, 2);
+      const split = /Push/.test(e.label) ? 'Push' : /Pull/.test(e.label) ? 'Pull' : /Beine/.test(e.label) ? 'Beine' : /Core/.test(e.label) ? 'Core' : null;
+      return { ...e, tags, split, exList: ex, top, exercises: new Set(sets.map((s) => s.exercise)).size, sets: work.length,
         reps: work.reduce((a, s) => a + s.reps, 0), volumeKg: Math.round(work.reduce((a, s) => a + (s.kg > 0 ? s.kg * s.reps : 0), 0)) };
     });
   },
