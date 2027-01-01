@@ -169,7 +169,7 @@ dash.draw('bestTable', (tb) => {
 const MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const calMonth = () => {
   const d = dash.data('einheiten');
-  if (!A.month && d.status === 'ok' && d.data.length) A.month = d.data[d.data.length - 1].date.slice(0, 7);
+  if (!A.month && d.status === 'ok') { const n = new Date(); A.month = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0'); }
   return A.month;
 };
 dash.draw('kalTitel', (el) => {
@@ -198,6 +198,21 @@ dash.draw('kalender', (el) => {
         ch.setAttribute('data-source', 'einheiten'); ch.setAttribute('data-field', 'label');
         c.appendChild(ch);
       }
+      // Termine aus dem Planer (ohne Feiertage; die stehen klein neben dem Datum)
+      const P = window.PL ? window.PL.items().filter((it) => window.PL.onDay(it, s)) : [];
+      const hol = P.find((it) => it.kind === 'feiertag');
+      if (hol) { c.classList.add('is-hol'); const h = document.createElement('span'); h.className = 'hol'; h.textContent = hol.title; c.appendChild(h); }
+      const ev = P.filter((it) => it.kind !== 'feiertag' && !(it.group === 'todo' && it.done));
+      const box = document.createElement('div'); box.className = 'pl-calitems';
+      ev.slice(0, 3).forEach((it) => {
+        const t = document.createElement('a'); t.className = 'pl-calitem'; t.href = '#planer';
+        t.style.setProperty('--c', (window.PL.KIND[it.kind] || window.PL.KIND.termin).c);
+        t.textContent = (it.start && it.date === s ? it.start + ' ' : '') + (it.lv ? it.lv + ' ' : '') + it.title;
+        t.title = it.title;
+        box.appendChild(t);
+      });
+      if (ev.length > 3) { const m = document.createElement('a'); m.className = 'pl-calmore'; m.href = '#planer'; m.textContent = '+' + (ev.length - 3); m.title = (ev.length - 3) + ' weitere'; box.appendChild(m); }
+      if (box.children.length) c.appendChild(box);
     }
     return c;
   }));

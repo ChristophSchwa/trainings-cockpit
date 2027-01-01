@@ -2,7 +2,7 @@
 (() => {
   const pages = [...document.querySelectorAll('[data-page]')];
   const tabs = [...document.querySelectorAll('[data-tab]')];
-  const ids = pages.map((p) => p.id);
+  const ids = pages.map((p) => p.getAttribute('data-page')); // eigene IDs (seite-…), damit der Browser nicht zur Sektion springt
   let last = null;
   const show = (hash, push) => {
     let [id, sub] = String(hash || '').split('/');
@@ -10,7 +10,7 @@
     window.AC.trainingId = id === 'trainings' && sub ? sub : null;
     last = id + (sub ? '/' + sub : '');
     document.querySelectorAll('[data-view]').forEach((v) => { v.hidden = (v.getAttribute('data-view') === 'detail') !== Boolean(window.AC.trainingId); });
-    pages.forEach((p) => { p.hidden = p.id !== id; });
+    pages.forEach((p) => { p.hidden = p.getAttribute('data-page') !== id; });
     tabs.forEach((t) => {
       const on = t.getAttribute('data-tab') === id;
       t.classList.toggle('is-active', on);

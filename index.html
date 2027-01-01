@@ -11,9 +11,10 @@
 <title>Trainings-Cockpit</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=202612291431">
-<link rel="stylesheet" href="extra.css?v=202612291431">
-<link rel="stylesheet" href="glass.css?v=202612291431">
+<link rel="stylesheet" href="style.css?v=202701011352">
+<link rel="stylesheet" href="extra.css?v=202701011352">
+<link rel="stylesheet" href="glass.css?v=202701011352">
+<link rel="stylesheet" href="planer.css?v=202701011352">
 </head>
 <body>
 <div class="ac-lock" id="lock" hidden>
@@ -34,18 +35,19 @@
     <div class="ac-topbar ac-glass">
       <a class="ac-brand" href="#ueberblick" aria-label="Trainings-Cockpit, Überblick"><img src="icon.svg" alt=""><span>Cockpit</span></a>
       <nav class="ac-tabs" aria-label="Seiten">
-        <a class="ac-tab" href="#ueberblick" data-tab="ueberblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg><span>Überblick</span></a>
-        <a class="ac-tab" href="#trainings" data-tab="trainings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8z"/></svg><span>Trainings</span></a>
-        <a class="ac-tab" href="#kraft" data-tab="kraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg><span>Kraft</span></a>
-        <a class="ac-tab" href="#kalender" data-tab="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg><span>Kalender</span></a>
-        <a class="ac-tab" href="#erholung" data-tab="erholung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Erholung</span></a>
-        <a class="ac-tab" href="#ski" data-tab="ski"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zm0 5l-3.8 7h7.6z"/></svg><span>Ski</span></a>
+        <a class="ac-tab" href="#ueberblick" data-tab="ueberblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg><span class="l-long">Überblick</span><span class="l-short" aria-hidden="true">Start</span></a>
+        <a class="ac-tab" href="#planer" data-tab="planer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h11v2H9zm0 7h11v2H9zm0 7h11v2H9zM3.6 6.4 2.2 5l1.4-1.4.9.9L6.9 2l1.4 1.4-3.8 3.8zm0 7L2.2 12l1.4-1.4.9.9 2.4-2.5 1.4 1.4-3.8 3.8zM4 17h3v3H4z"/></svg><span class="l-long">Planer</span><span class="l-short" aria-hidden="true">Planer</span></a>
+        <a class="ac-tab" href="#trainings" data-tab="trainings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8z"/></svg><span class="l-long">Trainings</span><span class="l-short" aria-hidden="true">Training</span></a>
+        <a class="ac-tab" href="#kraft" data-tab="kraft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h2V8h2v8H4v-2H2zm4-4h3v12H6zm9 0h3v12h-3zm3 2h2v2h2v4h-2v2h-2zM9 11h6v2H9z"/></svg><span class="l-long">Kraft</span><span class="l-short" aria-hidden="true">Kraft</span></a>
+        <a class="ac-tab" href="#kalender" data-tab="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg><span class="l-long">Kalender</span><span class="l-short" aria-hidden="true">Kalender</span></a>
+        <a class="ac-tab" href="#erholung" data-tab="erholung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span class="l-long">Erholung</span><span class="l-short" aria-hidden="true">Erholung</span></a>
+        <a class="ac-tab" href="#ski" data-tab="ski"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zm0 5l-3.8 7h7.6z"/></svg><span class="l-long">Ski</span><span class="l-short" aria-hidden="true">Ski</span></a>
       </nav>
       <button type="button" class="ac-lockbtn" data-lock aria-label="Sperren" title="Sperren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></button>
     </div>
   </header>
   <main class="ac-main">
-  <section class="ac-page" id="ueberblick" data-page="ueberblick" aria-label="Überblick" hidden>
+  <section class="ac-page" id="seite-ueberblick" data-page="ueberblick" aria-label="Überblick" hidden>
     <header class="ac-hero" data-read lang="de">
       <p class="ac-kicker">Trainings-Cockpit · Daten bis <span data-draw="stand" data-source="einheiten" data-field="date">—</span></p>
       <h1 class="ac-title">
@@ -60,6 +62,11 @@
       SuperSkiCard zu <span data-draw="subSki" data-source="skisumme" data-field="pct" data-row="0">—</span> % drin
     </p>
   </header>
+
+  <section class="ac-card pl-nextcard" aria-label="Als Nächstes">
+    <div class="ac-card-head"><h2>Als Nächstes</h2><a class="pl-link" href="#planer">Zum Planer ›</a></div>
+    <div class="pl-next dash-skeleton" data-draw="plNext"></div>
+  </section>
 
   <section class="ac-grid ac-kpis" aria-label="Kennzahlen">
     <article class="ac-card ac-kpi" id="kpi-woche" data-embeddable>
@@ -102,7 +109,97 @@
   </section>
 
   </section>
-  <section class="ac-page" id="trainings" data-page="trainings" aria-label="Trainings" hidden>
+  <section class="ac-page" id="seite-planer" data-page="planer" aria-label="Planer" hidden>
+    <header class="ac-pagehead">
+      <p class="ac-kicker">Trainings-Cockpit</p>
+      <h1 class="ac-ptitle">Planer</h1>
+      <p class="ac-sub" data-draw="plSub">—</p>
+    </header>
+    <div class="pl-toolbar">
+      <button type="button" class="pl-add" data-pladd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>Neu</button>
+      <span class="pl-status" data-plstatus role="status" aria-live="polite"></span>
+    </div>
+
+    <form class="ac-card pl-form" data-plform hidden>
+      <div class="ac-card-head"><h2 data-plformtitle>Neuer Eintrag</h2></div>
+      <div class="pl-types" role="group" aria-label="Art">
+        <button type="button" class="ac-fbtn" data-pltype="termin" aria-pressed="true">Termin</button>
+        <button type="button" class="ac-fbtn" data-pltype="dienst" aria-pressed="false">Dienst</button>
+        <button type="button" class="ac-fbtn" data-pltype="abgabe" aria-pressed="false">Abgabe</button>
+        <button type="button" class="ac-fbtn" data-pltype="todo" aria-pressed="false">To-do</button>
+      </div>
+      <div class="pl-fields">
+        <label class="pl-f pl-f-wide"><span>Titel</span><input name="title" type="text" required maxlength="140" autocomplete="off"></label>
+        <label class="pl-f"><span>Datum <em class="pl-opt" data-for="todo">(optional)</em></span><input name="date" type="date"></label>
+        <label class="pl-f"><span data-lbl-start>Von</span><input name="start" type="time"></label>
+        <label class="pl-f pl-only" data-only="termin dienst"><span>Bis</span><input name="end" type="time"></label>
+        <label class="pl-f pl-only" data-only="abgabe"><span>LV-Kürzel</span><input name="lv" type="text" maxlength="12" autocomplete="off" placeholder="z. B. DMIU"></label>
+        <label class="pl-f pl-f-wide pl-only" data-only="termin dienst"><span>Ort</span><input name="location" type="text" maxlength="120" autocomplete="off"></label>
+        <label class="pl-f pl-f-wide"><span>Notiz</span><input name="note" type="text" maxlength="240" autocomplete="off"></label>
+      </div>
+      <div class="pl-formbtns">
+        <button type="submit" class="pl-save">Speichern</button>
+        <button type="button" class="ac-fbtn" data-plcancel>Abbrechen</button>
+        <button type="button" class="pl-delete" data-pldelete hidden>Löschen</button>
+      </div>
+    </form>
+
+    <div class="ac-grid ac-two pl-grid">
+      <article class="ac-card ac-wide" id="uni">
+        <div class="ac-card-head"><h2>Uni: Abgaben, Prüfungen, Fristen</h2><span class="ac-pill" data-draw="plUniPill">—</span></div>
+        <div class="dash-skeleton" data-draw="plUni"></div>
+      </article>
+      <article class="ac-card" id="todos">
+        <div class="ac-card-head"><h2>To-dos</h2><span class="ac-pill" data-draw="plTodoPill">—</span></div>
+        <div class="dash-skeleton" data-draw="plTodos"></div>
+      </article>
+    </div>
+    <div class="ac-grid ac-two pl-grid">
+      <article class="ac-card ac-wide" id="termine">
+        <div class="ac-card-head"><h2>Termine</h2>
+          <label class="pl-range"><span class="ac-vh">Zeitraum</span>
+            <select data-plrange><option value="7">7 Tage</option><option value="14">14 Tage</option><option value="30">30 Tage</option><option value="90">90 Tage</option></select></label>
+        </div>
+        <div class="ac-trchips pl-filters" role="group" aria-label="Termine filtern">
+          <button type="button" class="ac-fbtn" data-plfilter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="ac-fbtn" data-plfilter="uni" aria-pressed="false">Uni</button>
+          <button type="button" class="ac-fbtn" data-plfilter="dienste" aria-pressed="false">Dienste &amp; Arbeit</button>
+          <button type="button" class="ac-fbtn" data-plfilter="sport" aria-pressed="false">Sport</button>
+          <button type="button" class="ac-fbtn" data-plfilter="privat" aria-pressed="false">Privat</button>
+        </div>
+        <div class="dash-skeleton" data-draw="plTermine"></div>
+      </article>
+      <article class="ac-card" id="dienste">
+        <div class="ac-card-head"><h2>Dienste &amp; Arbeit</h2><span class="ac-pill" data-draw="plDienstPill">—</span></div>
+        <div class="dash-skeleton" data-draw="plDienste"></div>
+      </article>
+    </div>
+
+    <article class="ac-card pl-setup" data-plsetup>
+      <div data-pldisconnected>
+        <div class="ac-card-head"><h2>Auf diesem Gerät bearbeiten</h2></div>
+        <p class="ac-meta" id="pl-setup-hint">Eigene Termine, Dienste, Abgaben und To-dos legst du hier an, sobald dieses Gerät mit GitHub verbunden ist. Einmal pro Gerät:</p>
+        <ol class="pl-steps">
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Neuen Schlüssel auf GitHub erstellen</a> (Fine-grained token), Ablauf z.&nbsp;B. 1 Jahr.</li>
+          <li>Bei „Repository access“: <b>Only select repositories</b> → <b>trainings-cockpit</b>.</li>
+          <li>Bei „Permissions“ → „Contents“: <b>Read and write</b>. Sonst nichts.</li>
+          <li>Schlüssel kopieren und hier einfügen.</li>
+        </ol>
+        <form class="pl-connect" data-plconnect>
+          <label class="pl-f pl-f-wide"><span>GitHub-Schlüssel</span><input type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+          <button type="submit" class="pl-save">Verbinden</button>
+          <p class="pl-status" data-plconnectmsg role="status" aria-live="polite"></p>
+        </form>
+        <p class="ac-note">Der Schlüssel bleibt verschlüsselt auf diesem Gerät und geht nur an GitHub. Schick ihn nie in einen Chat, auch nicht an Claude.</p>
+      </div>
+      <div class="pl-connected" data-plconnected hidden>
+        <p class="ac-meta">Bearbeiten ist auf diesem Gerät aktiv. Einträge vom iPhone hakst du weiter im iPhone ab.</p>
+        <button type="button" class="ac-fbtn" data-pldisconnect>Trennen</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="ac-page" id="seite-trainings" data-page="trainings" aria-label="Trainings" hidden>
     <div data-view="list">
       <header class="ac-pagehead">
         <p class="ac-kicker">Trainings-Cockpit</p>
@@ -186,7 +283,7 @@
       <div class="ac-exgrid" data-draw="trainingDetail"></div>
     </div>
   </section>
-  <section class="ac-page" id="kraft" data-page="kraft" aria-label="Kraft" hidden>
+  <section class="ac-page" id="seite-kraft" data-page="kraft" aria-label="Kraft" hidden>
     <header class="ac-pagehead">
       <p class="ac-kicker">Trainings-Cockpit</p>
       <h1 class="ac-ptitle">Kraft</h1>
@@ -225,11 +322,11 @@
       </article>
     </div>
     </section>
-  <section class="ac-page" id="kalender" data-page="kalender" aria-label="Kalender" hidden>
+  <section class="ac-page" id="seite-kalender" data-page="kalender" aria-label="Kalender" hidden>
     <header class="ac-pagehead">
       <p class="ac-kicker">Trainings-Cockpit</p>
       <h1 class="ac-ptitle">Kalender &amp; Plan</h1>
-      <p class="ac-sub">Jede Einheit an ihrem Tag, und was als Nächstes dran ist.</p>
+      <p class="ac-sub">Trainings und Termine an ihrem Tag, und was als Nächstes dran ist.</p>
     </header>
     <div class="ac-grid ac-two">
       <article class="ac-card ac-wide" id="monat" data-embeddable>
@@ -243,7 +340,7 @@
         <div class="ac-calhead"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
         <div class="ac-cal dash-skeleton" data-draw="kalender" data-source="einheiten"></div>
         <ul class="ac-legend ac-legend-cal" aria-label="Legende">
-          <li><i class="c-kraft"></i>Kraft</li><li><i class="c-ausdauer"></i>Ausdauer</li><li><i class="c-ball"></i>Volleyball</li><li><i class="c-ski"></i>Ski/Board</li><li><i class="c-klettern"></i>Klettern</li><li><i class="c-mobility"></i>Mobility</li>
+          <li><i class="c-kraft"></i>Kraft</li><li><i class="c-ausdauer"></i>Ausdauer</li><li><i class="c-ball"></i>Volleyball</li><li><i class="c-ski"></i>Ski/Board</li><li><i class="c-klettern"></i>Klettern</li><li><i class="c-mobility"></i>Mobility</li><li><i class="c-termin"></i>Termin</li>
         </ul>
       </article>
       <article class="ac-card" id="naechstes" data-embeddable>
@@ -254,7 +351,7 @@
       </article>
     </div>
     </section>
-  <section class="ac-page" id="erholung" data-page="erholung" aria-label="Erholung" hidden>
+  <section class="ac-page" id="seite-erholung" data-page="erholung" aria-label="Erholung" hidden>
     <header class="ac-pagehead">
       <p class="ac-kicker">Trainings-Cockpit</p>
       <h1 class="ac-ptitle">Erholung</h1>
@@ -299,7 +396,7 @@
       </article>
     </div>
     </section>
-  <section class="ac-page" id="ski" data-page="ski" aria-label="Ski" hidden>
+  <section class="ac-page" id="seite-ski" data-page="ski" aria-label="Ski" hidden>
     <header class="ac-pagehead">
       <p class="ac-kicker">Trainings-Cockpit</p>
       <h1 class="ac-ptitle">Ski &amp; Board</h1>
@@ -324,16 +421,17 @@
     </div>
     </section>
   </main>
-  <footer class="ac-foot"><span>Verschlüsselt · nur mit deinem Passwort lesbar</span></footer>
+  <footer class="ac-foot"><span>Verschlüsselt · nur mit deinem Passwort lesbar</span> <button type="button" class="ac-footlock" data-lock>Sperren</button></footer>
 </div>
 </div>
-<script src="vendor/d3.min.js?v=202612291431"></script>
-<script src="shim.js?v=202612291431"></script>
-<script src="calcs.js?v=202612291431"></script>
-<script src="draw.js?v=202612291431"></script>
-<script src="draw2.js?v=202612291431"></script>
-<script src="draw3.js?v=202612291431"></script>
-<script src="nav.js?v=202612291431"></script>
-<script src="unlock.js?v=202612291431"></script>
+<script src="vendor/d3.min.js?v=202701011352"></script>
+<script src="shim.js?v=202701011352"></script>
+<script src="calcs.js?v=202701011352"></script>
+<script src="draw.js?v=202701011352"></script>
+<script src="draw2.js?v=202701011352"></script>
+<script src="draw3.js?v=202701011352"></script>
+<script src="planer.js?v=202701011352"></script>
+<script src="nav.js?v=202701011352"></script>
+<script src="unlock.js?v=202701011352"></script>
 </body>
 </html>
